@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2: Cuadro que se mueve</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background-color: #f0f0f0; }
+        .container { text-align: center; padding: 20px; border-radius: 8px; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { margin-bottom: 30px; font-size: 1.5em; color: #333; }
+
+        /* Estilo del cuadrado animado */
+        #cuadroAnimado {
+            width: 80px;
+            height: 80px;
+            background-color: #FF9800; /* Color naranja como en el PDF */
+            margin: 20px auto 30px;
+            /* Inicialmente en posición 0, usando transform: translateX() [cite: 16] */
+            transform: translateX(0); 
+            /* Transición para un movimiento suave */
+            transition: transform 0.4s ease; 
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Estilos de los botones */
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cuadro animado</h1>
+        <div id="cuadroAnimado"></div>
+        <div class="botones">
+            <button onclick="moverDerecha()">Mover a la derecha</button>
+            <button onclick="volverPosicion()">Volver</button>
+        </div>
+    </div>
+
+    <script>
+        const cuadro = document.getElementById('cuadroAnimado');
+        let estaDesplazado = false; // Variable de estado [cite: 18]
+
+        function moverDerecha() {
+            if (!estaDesplazado) {
+                // Desplaza 100 píxeles a la derecha [cite: 16]
+                cuadro.style.transform = 'translateX(100px)';
+                estaDesplazado = true;
+            }
+        }
+
+        function volverPosicion() {
+            if (estaDesplazado) {
+                // Regresa a la posición original [cite: 17]
+                cuadro.style.transform = 'translateX(0)';
+                estaDesplazado = false;
+            }
+        }
+    </script>
+</body>
+</html>
